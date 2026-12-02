@@ -152,3 +152,41 @@ SELECT 'Visita_Tecnica', COUNT(*) FROM Visita_Tecnica;
 -- =============================================
 -- FIM DO SCRIPT DQL
 -- =============================================
+
+-- =====================================================
+-- ETAPA 2 - INVESTIGAÇÃO PARA EXPURGO (DELETES)
+-- =====================================================
+
+-- Cenário 1: identificar produtores fictícios de teste
+SELECT idProdutor, codigoProdutor, nome, cpf, statusCadastro
+FROM Produtor
+WHERE idProdutor IN (6, 7, 8);
+
+-- Resultado encontrado:
+-- ID 6 | TESTE001 | Produtor Teste 1
+-- ID 7 | TESTE002 | Produtor Teste 2
+-- ID 8 | TESTE003 | Produtor Teste 3
+
+
+-- Verificação de relacionamentos antes da exclusão
+SELECT 'Entrega_Cana' AS tabela, COUNT(*) AS quantidade
+FROM Entrega_Cana
+WHERE idProdutor IN (6, 7, 8)
+UNION ALL
+SELECT 'Contribuicao_Anual', COUNT(*)
+FROM Contribuicao_Anual
+WHERE idProdutor IN (6, 7, 8)
+UNION ALL
+SELECT 'Compra', COUNT(*)
+FROM Compra
+WHERE idProdutor IN (6, 7, 8)
+UNION ALL
+SELECT 'Visita_Tecnica', COUNT(*)
+FROM Visita_Tecnica
+WHERE idProdutor IN (6, 7, 8);
+
+-- Resultado:
+-- Entrega_Cana: 0
+-- Contribuicao_Anual: 0
+-- Compra: 0
+-- Visita_Tecnica: 0

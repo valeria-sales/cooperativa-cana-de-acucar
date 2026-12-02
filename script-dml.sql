@@ -211,3 +211,13 @@ VALUES
 -- =============================================
 -- FIM DO SCRIPT DML
 -- =============================================
+
+-- =====================================================
+-- ETAPA 2 - EXPURGO DE REGISTROS INVÁLIDOS
+-- Cenário 1: exclusão de produtores fictícios de teste
+-- IDs identificados previamente no script DQL.
+-- Não possuem registros relacionados.
+-- =====================================================
+
+DELETE FROM Produtor
+WHERE idProdutor IN (6, 7, 8);
