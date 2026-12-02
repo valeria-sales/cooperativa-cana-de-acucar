@@ -203,3 +203,46 @@ CREATE TABLE Visita_Tecnica (
 -- =============================================
 -- FIM DO SCRIPT DDL
 -- =============================================
+
+
+-- =====================================================
+-- ETAPA 1 - MANUTENÇÃO EVOLUTIVA
+-- Banco de Dados: SistemaCooperativa
+-- =====================================================
+
+USE SistemaCooperativa;
+
+-- =====================================================
+-- 1ª ALTERAÇÃO - TABELA Entrega_Cana
+-- =====================================================
+
+-- Regra de negócio:
+-- Toda entrega começa com o status PENDENTE,
+-- até que seja realizada sua conferência.
+
+ALTER TABLE Entrega_Cana
+ADD COLUMN statusConferencia VARCHAR(20)
+NOT NULL DEFAULT 'PENDENTE';
+
+-- =====================================================
+-- 2ª ALTERAÇÃO - TABELA Produtor
+-- =====================================================
+
+-- Regra de negócio:
+-- Aumenta o tamanho do campo telefone de 20 para
+-- 25 caracteres, permitindo armazenar números maiores.
+
+ALTER TABLE Produtor
+MODIFY COLUMN telefone VARCHAR(25);
+
+-- =====================================================
+-- 3ª ALTERAÇÃO - TABELA Produtor
+-- =====================================================
+
+-- Regra de negócio:
+-- Todo produtor cadastrado começa com o status ATIVO.
+-- O campo permite identificar cadastros ativos ou inativos.
+
+ALTER TABLE Produtor
+ADD COLUMN statusCadastro VARCHAR(10)
+NOT NULL DEFAULT 'ATIVO';
