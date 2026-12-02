@@ -201,7 +201,7 @@ CREATE TABLE Visita_Tecnica (
 ) ENGINE=InnoDB;
 
 -- =============================================
--- FIM DO SCRIPT DDL
+-- FIM DO SCRIPT DDL -- Etapa 1 concluída
 -- =============================================
 
 
