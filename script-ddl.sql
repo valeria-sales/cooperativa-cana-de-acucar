@@ -241,3 +241,7 @@ MODIFY COLUMN telefone VARCHAR(25);
 ALTER TABLE Produtor
 ADD COLUMN statusCadastro VARCHAR(10)
 NOT NULL DEFAULT 'ATIVO';
+
+-- =============================================
+-- FIM DO SCRIPT DDL --
+-- =============================================

@@ -262,3 +262,8 @@ WHERE idContribuicao = 2;
 UPDATE Contribuicao_Anual
 SET autorizado = 1
 WHERE idContribuicao = 4;
+
+-- =============================================
+-- FIM DO SCRIPT DML
+-- ETAPA 2 - SANEAMENTO DE DADOS CONCLUIDO
+-- =============================================

@@ -326,3 +326,8 @@ ORDER BY Total_Gasto DESC;
 -- Mariana Bezerra: 1 compra paga, total de R$ 790,00
 -- Valeria Souza: 1 compra paga, total de R$ 680,00
 -- Compras canceladas nao foram consideradas.
+
+-- =============================================
+-- FIM DO SCRIPT DQL
+-- ETAPA 3 - RELATORIOS GERENCIAIS CONCLUIDOS
+-- =============================================
