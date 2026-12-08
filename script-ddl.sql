@@ -200,11 +200,6 @@ CREATE TABLE Visita_Tecnica (
         REFERENCES Agronomo(idAgronomo)
 ) ENGINE=InnoDB;
 
--- =============================================
--- FIM DO SCRIPT DDL -- Etapa 1 concluída
--- =============================================
-
-
 -- =====================================================
 -- ETAPA 1 - MANUTENÇÃO EVOLUTIVA
 -- Banco de Dados: SistemaCooperativa
