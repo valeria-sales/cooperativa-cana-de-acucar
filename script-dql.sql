@@ -300,3 +300,29 @@ ORDER BY p.nome;
 -- RESULTADO:
 -- Foram encontrados 5 produtores sem compras em aberto.
 -- Os campos idCompra e idInsumo retornaram NULL.
+
+-- =============================================
+-- RELATORIO 3.3 - TOTAL GASTO POR PRODUTOR
+-- =============================================
+
+-- Mostra a quantidade de compras pagas e o total
+-- gasto por cada produtor, em ordem decrescente.
+
+SELECT
+    p.nome AS Produtor,
+    COUNT(DISTINCT c.idCompra) AS Quantidade_Compras,
+    SUM(item.quantidade * item.precoPraticado) AS Total_Gasto
+FROM Produtor p
+INNER JOIN Compra c
+    ON p.idProdutor = c.idProdutor
+INNER JOIN Item_Compra item
+    ON c.idCompra = item.idCompra
+WHERE c.statusCompra = 'PAGA'
+GROUP BY p.idProdutor, p.nome
+ORDER BY Total_Gasto DESC;
+
+-- RESULTADO:
+-- Joao Pedro: 1 compra paga, total de R$ 1.300,00
+-- Mariana Bezerra: 1 compra paga, total de R$ 790,00
+-- Valeria Souza: 1 compra paga, total de R$ 680,00
+-- Compras canceladas nao foram consideradas.
