@@ -190,3 +190,41 @@ WHERE idProdutor IN (6, 7, 8);
 -- Contribuicao_Anual: 0
 -- Compra: 0
 -- Visita_Tecnica: 0
+-- =============================================
+-- ETAPA 2 - INVESTIGACAO PARA SANEAMENTO (UPDATES)
+-- CENARIO: Conferencia das entregas de cana
+-- =============================================
+
+-- Investigacao: localizar as tres entregas
+-- que serao atualizadas no cenario simulado.
+
+SELECT idEntrega, dataEntrega, statusConferencia
+FROM Entrega_Cana
+WHERE idEntrega IN (1, 2, 3);
+
+-- Resultado encontrado:
+-- idEntrega 1 | 2026-01-15 | PENDENTE
+-- idEntrega 2 | 2026-02-10 | PENDENTE
+-- idEntrega 3 | 2026-02-20 | PENDENTE
+
+-- Investigacao: localizar compras para auditoria.
+SELECT idCompra, dataCompra, statusCompra
+FROM Compra
+WHERE idCompra IN (1, 2, 4);
+
+-- Resultado encontrado:
+-- idCompra 1 | 2026-02-05 | PAGA
+-- idCompra 2 | 2026-02-12 | PAGA
+-- idCompra 4 | 2026-03-15 | ABERTA
+
+-- Investigacao: localizar contribuicoes para auditoria.
+SELECT idContribuicao, anoReferencia, statusPagamento,
+       autorizado, dataPagamento
+FROM Contribuicao_Anual
+WHERE idContribuicao IN (1, 2, 3, 4);
+
+-- Resultado encontrado:
+-- ID 1 | 2026 | PAGO | 1 | 2026-03-20
+-- ID 2 | 2026 | PENDENTE | 0 | NULL
+-- ID 3 | 2026 | PAGO | 1 | 2026-03-25
+-- ID 4 | 2026 | PENDENTE | 0 | NULL

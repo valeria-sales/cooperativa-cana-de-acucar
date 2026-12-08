@@ -221,3 +221,51 @@ VALUES
 
 DELETE FROM Produtor
 WHERE idProdutor IN (6, 7, 8);
+
+
+-- =============================================
+-- ETAPA 2 - CENARIO X
+-- AUDITORIA E ATUALIZACAO CADASTRAL/OPERACIONAL
+-- Alteracoes simuladas para fins academicos
+-- =============================================
+
+-- 1. Conferencia das entregas de cana
+UPDATE Entrega_Cana
+SET statusConferencia = 'CONFERIDA'
+WHERE idEntrega = 1;
+
+UPDATE Entrega_Cana
+SET statusConferencia = 'CONFERIDA'
+WHERE idEntrega = 2;
+
+UPDATE Entrega_Cana
+SET statusConferencia = 'CONFERIDA'
+WHERE idEntrega = 3;
+
+
+-- 2. Auditoria das compras
+-- Simulacao: comprovantes nao localizados.
+-- Simulacao: cancelamento administrativo.
+UPDATE Compra
+SET statusCompra = 'CANCELADA'
+WHERE idCompra = 1;
+
+UPDATE Compra
+SET statusCompra = 'CANCELADA'
+WHERE idCompra = 2;
+
+-- Simulacao: comprovante localizado.
+UPDATE Compra
+SET statusCompra = 'PAGA'
+WHERE idCompra = 4;
+
+
+-- 3. Auditoria das contribuicoes
+-- Simulacao: autorizacao de repasse regularizada.
+UPDATE Contribuicao_Anual
+SET autorizado = 1
+WHERE idContribuicao = 2;
+
+UPDATE Contribuicao_Anual
+SET autorizado = 1
+WHERE idContribuicao = 4;
