@@ -35,7 +35,7 @@ INNER JOIN Produtor p
     ON e.idProdutor = p.idProdutor
 INNER JOIN Usina u
     ON e.idUsina = u.idUsina
-ORDER BY e.dataEntrega;
+ORDER BY e.dataEntrega DESC, e.valorPago DESC;
 
 
 -- =============================================
@@ -240,3 +240,37 @@ WHERE idContribuicao IN (1, 2, 3, 4);
 -- Contribuicao_Anual:
 -- ID 2: autorizado = 1, statusPagamento = PENDENTE
 -- ID 4: autorizado = 1, statusPagamento = PENDENTE
+
+-- =============================================
+-- ETAPA 3 - RELATORIOS GERENCIAIS
+-- RELATORIO 3.1 - DETALHAMENTO DAS COMPRAS
+-- =============================================
+
+-- Quais produtores realizaram compras e quais
+-- insumos foram adquiridos?
+
+SELECT
+    p.nome AS Produtor,
+    c.idCompra,
+    c.dataCompra,
+    i.nomeInsumo AS Insumo,
+    item.quantidade,
+    item.precoPraticado,
+    (item.quantidade * item.precoPraticado) AS Subtotal
+FROM Compra c
+INNER JOIN Produtor p
+    ON c.idProdutor = p.idProdutor
+INNER JOIN Item_Compra item
+    ON c.idCompra = item.idCompra
+INNER JOIN Insumo i
+    ON item.idInsumo = i.idInsumo
+ORDER BY c.dataCompra DESC, Subtotal DESC;
+
+-- RESULTADO:
+-- Consulta executada com sucesso.
+-- Foram retornados 10 itens de compra,
+-- distribuídos entre 5 produtores e 5 compras.
+-- O relatório apresenta o subtotal de cada item.
+-- A ordenação considera a data da compra
+-- (mais recente primeiro) e o subtotal
+-- (maior primeiro).
