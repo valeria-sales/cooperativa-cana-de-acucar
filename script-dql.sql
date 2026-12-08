@@ -274,3 +274,29 @@ ORDER BY c.dataCompra DESC, Subtotal DESC;
 -- A ordenação considera a data da compra
 -- (mais recente primeiro) e o subtotal
 -- (maior primeiro).
+
+-- =============================================
+-- RELATORIO 3.2 - PRODUTORES SEM COMPRAS EM ABERTO
+-- =============================================
+
+-- Identifica produtores que nao possuem compras
+-- em aberto e, consequentemente, nao possuem
+-- itens associados a essas compras.
+
+SELECT
+    p.idProdutor,
+    p.nome AS Produtor,
+    c.idCompra,
+    item.idInsumo
+FROM Produtor p
+LEFT JOIN Compra c
+    ON p.idProdutor = c.idProdutor
+    AND c.statusCompra = 'ABERTA'
+LEFT JOIN Item_Compra item
+    ON c.idCompra = item.idCompra
+WHERE c.idCompra IS NULL
+ORDER BY p.nome;
+
+-- RESULTADO:
+-- Foram encontrados 5 produtores sem compras em aberto.
+-- Os campos idCompra e idInsumo retornaram NULL.
