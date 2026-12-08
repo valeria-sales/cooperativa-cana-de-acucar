@@ -149,10 +149,6 @@ UNION ALL
 SELECT 'Visita_Tecnica', COUNT(*) FROM Visita_Tecnica;
 
 
--- =============================================
--- FIM DO SCRIPT DQL
--- =============================================
-
 -- =====================================================
 -- ETAPA 2 - INVESTIGAÇÃO PARA EXPURGO (DELETES)
 -- =====================================================
@@ -228,3 +224,19 @@ WHERE idContribuicao IN (1, 2, 3, 4);
 -- ID 2 | 2026 | PENDENTE | 0 | NULL
 -- ID 3 | 2026 | PAGO | 1 | 2026-03-25
 -- ID 4 | 2026 | PENDENTE | 0 | NULL
+
+-- RESULTADOS APOS AS ATUALIZACOES
+
+-- Entrega_Cana:
+-- ID 1: CONFERIDA
+-- ID 2: CONFERIDA
+-- ID 3: CONFERIDA
+
+-- Compra:
+-- ID 1: CANCELADA
+-- ID 2: CANCELADA
+-- ID 4: PAGA
+
+-- Contribuicao_Anual:
+-- ID 2: autorizado = 1, statusPagamento = PENDENTE
+-- ID 4: autorizado = 1, statusPagamento = PENDENTE
