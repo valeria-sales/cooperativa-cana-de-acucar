@@ -140,14 +140,12 @@ VALUES
 
 -- 1. REGISTRO DAS COMPRAS
 
-INSERT INTO Compra
-(idCompra, dataCompra, statusCompra, idProdutor)
-VALUES
-(1, '2026-05-05', 'PAGA', 1),
-(2, '2026-05-12', 'PAGA', 2),
-(3, '2026-06-01', 'PAGA', 3),
-(4, '2026-07-15', 'ABERTA', 4),
-(5, '2026-08-01', 'PAGA', 5);
+INSERT INTO Compra (idCompra, dataCompra, statusCompra, idProdutor) VALUES
+(1, '2026-02-05', 'PAGA', 1),
+(2, '2026-02-12', 'PAGA', 2),
+(3, '2026-03-01', 'PAGA', 3),
+(4, '2026-03-15', 'ABERTA', 4),
+(5, '2026-04-01', 'PAGA', 5);
 
 
 -- 2. ITENS DAS COMPRAS
@@ -206,11 +204,6 @@ VALUES
  'Plantacao em fase de crescimento',
  'Acompanhar o desenvolvimento da cultura',
  5, 5);
-
-
--- =============================================
--- FIM DO SCRIPT DML
--- =============================================
 
 -- =====================================================
 -- ETAPA 2 - EXPURGO DE REGISTROS INVÁLIDOS
