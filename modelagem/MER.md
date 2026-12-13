@@ -1,20 +1,24 @@
+=====================================================
 Modelo Entidade-Relacionamento (MER)
 Sistema de Gestão da Cooperativa de Cana-de-Açúcar
-1. Apresentação
+=====================================================
+
+# 1. Apresentação
+
 O Sistema de Gestão da Cooperativa de Cana-de-Açúcar tem como objetivo organizar e controlar as principais atividades realizadas pela cooperativa e seus produtores associados.
 
 O sistema permite registrar produtores, usinas conveniadas, entregas de cana-de-açúcar, contribuições anuais, insumos agrícolas, compras e visitas técnicas realizadas pelos agrônomos.
 
 O modelo foi desenvolvido para representar as necessidades do negócio, organizando as informações em entidades relacionadas entre si e garantindo a integridade dos dados.
 
-2. Entidades e atributos
+# 2. Entidades e atributos
+
 O banco de dados é composto por nove entidades.
 
 2.1 PRODUTOR
 Armazena os dados cadastrais dos produtores associados à cooperativa.
 
 Atributos:
-
 idProdutor (PK): identificador do produtor.
 codigoProdutor (UNIQUE): código de identificação do produtor.
 nome: nome completo.
@@ -26,6 +30,7 @@ bairro: bairro.
 cidade: cidade.
 uf: estado.
 cep: código de endereçamento postal.
+
 2.2 USINA
 Armazena os dados das usinas conveniadas que recebem a produção de cana-de-açúcar.
 
@@ -75,6 +80,7 @@ categoria: categoria do produto.
 descricao: descrição do insumo.
 unidadeMedida: unidade utilizada para comercialização.
 precoUnitario: preço por unidade.
+
 2.6 COMPRA
 Registra as compras de insumos realizadas pelos produtores associados.
 
@@ -84,6 +90,7 @@ idCompra (PK): identificador da compra.
 dataCompra: data da compra.
 statusCompra: situação da compra.
 idProdutor (FK): identifica o produtor que realizou a compra.
+
 2.7 ITEM_COMPRA
 Registra os insumos e as respectivas quantidades e preços de cada compra.
 
@@ -115,7 +122,9 @@ observacoes: informações observadas durante a visita.
 recomendacoes: orientações fornecidas ao produtor.
 idProdutor (FK): identifica o produtor que recebeu a visita.
 idAgronomo (FK): identifica o agrônomo responsável.
-3. Relacionamentos e cardinalidades
+
+# 3. Relacionamentos e cardinalidades
+
 Os relacionamentos representam as associações existentes entre as entidades do sistema.
 
 3.1 PRODUTOR – ENTREGA_CANA
@@ -163,7 +172,8 @@ Um agrônomo pode realizar nenhuma ou várias visitas técnicas. Cada visita pos
 
 Cardinalidade: 1:N.
 
-4. Resumo das cardinalidades
+# 4. Resumo das cardinalidades
+
 Entidade A	Relacionamento	Entidade B	Mín./Máx. A → B	Mín./Máx. B → A
 PRODUTOR	Realiza	ENTREGA_CANA	(0,N)	(1,1)
 USINA	Recebe	ENTREGA_CANA	(0,N)	(1,1)
@@ -174,7 +184,9 @@ COMPRA	Contém	ITEM_COMPRA	(1,N)	(1,1)
 INSUMO	Compõe	ITEM_COMPRA	(0,N)	(1,1)
 PRODUTOR	Recebe	VISITA_TECNICA	(0,N)	(1,1)
 AGRONOMO	Realiza	VISITA_TECNICA	(0,N)	(1,1)
-5. Regras de integridade
+
+# 5. Regras de integridade
+
 O modelo utiliza as seguintes regras para manter a consistência das informações:
 
 Cada entidade possui uma chave primária para identificar seus registros.
@@ -184,14 +196,17 @@ A tabela ITEM_COMPRA utiliza uma chave primária composta.
 O campo idUsinaRepasse da tabela CONTRIBUICAO_ANUAL permite valor nulo.
 Cada contribuição anual está associada a um único produtor e a um ano de referência, sem duplicidade para o mesmo produtor e ano.
 Os registros de compra são detalhados por meio da tabela ITEM_COMPRA.
-6. Diagrama Entidade-Relacionamento (DER)
+
+# 6. Diagrama Entidade-Relacionamento (DER)
+
 O DER representa graficamente as entidades, seus atributos, chaves e relacionamentos.
 
 O diagrama atualizado está disponível na raiz do repositório:
 
 DER da Cooperativa de Cana-de-Açúcar
 
-7. Considerações finais
+# 7. Considerações finais
+
 O Modelo Entidade-Relacionamento foi desenvolvido para representar as principais atividades da Cooperativa de Cana-de-Açúcar.
 
 A estrutura contempla o cadastro dos produtores e usinas, o controle das entregas, das contribuições anuais, das compras de insumos e da assistência técnica.
