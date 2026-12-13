@@ -41,6 +41,7 @@ nomeUsina: nome da usina.
 cnpj (UNIQUE): CNPJ da usina.
 cidade: cidade onde está localizada.
 telefone: telefone para contato.
+
 2.3 ENTREGA_CANA
 Registra as entregas de cana-de-açúcar realizadas pelos produtores nas usinas.
 
@@ -52,6 +53,7 @@ toneladas: quantidade de cana entregue em toneladas.
 valorPago: valor pago pela usina.
 idProdutor (FK): identifica o produtor responsável pela entrega.
 idUsina (FK): identifica a usina que recebeu a entrega.
+
 2.4 CONTRIBUICAO_ANUAL
 Registra as contribuições anuais dos produtores para a cooperativa.
 
