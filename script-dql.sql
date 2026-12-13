@@ -93,10 +93,8 @@ ORDER BY c.idCompra;
 
 
 -- =============================================
--- CONSULTA 6: TOTAL GASTO POR PRODUTOR
--- =============================================
-
 -- CONSULTA 6: VALOR TOTAL DOS ITENS
+-- =============================================
 -- Soma o valor dos itens de todas as compras,
 -- independentemente do status da compra.
 
