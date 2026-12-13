@@ -1,6 +1,7 @@
 
 # Modelo Entidade-Relacionamento (MER)
-Sistema de Gestão da Cooperativa de Cana-de-Açúcar
+
+# Sistema de Gestão da Cooperativa de Cana-de-Açúcar
 
 # 1. Apresentação
 
