@@ -1,6 +1,6 @@
 # MINI MUNDO – COOPERATIVA DE CANA-DE-AÇÚCAR
 
-## Descrição do Negócio
+## 1. Descrição do Negócio
 
 A Cooperativa de Cana-de-Açúcar é formada por produtores rurais associados que cultivam e comercializam cana-de-açúcar. Sua finalidade é oferecer assistência técnica, comercializar insumos agrícolas e representar os produtores junto às usinas parceiras.
 
@@ -16,54 +16,45 @@ Além disso, a cooperativa oferece assistência técnica por meio de agrônomos,
 
 O sistema deve permitir o gerenciamento dos produtores, das usinas, das entregas de cana, das contribuições anuais, dos insumos, das compras e das visitas técnicas.
 
-2. Regras de negócio
+## 2. Regras de Negócio
 
-1- Todo produtor cadastrado deve ser associado à cooperativa.
+1. Todo produtor cadastrado deve ser associado à cooperativa.
+2. Cada produtor possui um código único de identificação.
+3. Um produtor pode realizar várias entregas de cana.
+4. Cada entrega pertence a um único produtor.
+5. Uma usina pode receber entregas de vários produtores.
+6. Cada entrega é destinada a uma única usina.
+7. A contribuição anual é calculada com base em um percentual sobre o valor recebido pelo produtor pela venda da cana.
+8. O desconto da contribuição depende da autorização do produtor.
+9. A usina é responsável por repassar à cooperativa o valor descontado.
+10. Cada contribuição anual pertence a um único produtor e possui um ano de referência.
+11. Um produtor pode realizar várias compras de insumos.
+12. Cada compra pertence a um único produtor.
+13. Uma compra pode conter vários insumos.
+14. Um insumo pode participar de várias compras.
+15. Cada item da compra registra a quantidade e o valor unitário do insumo.
+16. O valor total da compra corresponde à soma dos valores de seus itens.
+17. A cooperativa possui agrônomos responsáveis pela assistência técnica.
+18. Um agrônomo pode realizar várias visitas técnicas.
+19. Cada visita técnica é realizada por um único agrônomo.
+20. Um produtor pode receber várias visitas técnicas.
+21. Cada visita técnica está associada a um único produtor.
+22. Cada visita técnica deve registrar a data, as observações e as recomendações realizadas.
 
-2- Cada produtor possui um código único de identificação.
+## 3. Arquivos do Projeto
 
-3-  Um produtor pode realizar várias entregas de cana.
+O projeto contém os seguintes arquivos:
 
-4-  Cada entrega pertence a um único produtor.
+- `script-ddl.sql`: criação do banco de dados, das tabelas e alterações na estrutura.
+- `script-dml.sql`: inserção, atualização e exclusão de dados.
+- `script-dql.sql`: consultas e relatórios para análise das informações.
+- `DER_Cooperativa_Atualizado.png`: diagrama entidade-relacionamento atualizado.
+- `ENTIDADES_E_ATRIBUTOS.md`: documentação das entidades e seus atributos.
+- `Cardinalidade`: documentação dos relacionamentos e suas cardinalidades.
 
-5-  Uma usina pode receber entregas de vários produtores.
+## 4. Tecnologia Utilizada
 
-6-  Cada entrega é destinada a uma única usina.
-
-7-  A contribuição anual é calculada com base em um percentual sobre o valor recebido pelo produtor pela venda da cana.
-
-8-  O desconto da contribuição depende da autorização do produtor.
-
-9-  A usina é responsável por repassar à cooperativa o valor descontado.
-
-10-  Cada contribuição anual pertence a um único produtor e possui um ano de referência.
-
-11- Um produtor pode realizar várias compras de insumos.
-
-12- Cada compra pertence a um único produtor.
-
-13- Uma compra pode conter vários insumos.
-
-14- Um insumo pode participar de várias compras.
-
-15- Cada item da compra registra a quantidade e o valor unitário do insumo.
-
-16- O valor total da compra corresponde à soma dos valores de seus itens.
-
-17- A cooperativa possui agrônomos responsáveis pela assistência técnica.
-
-18- Um agrônomo pode realizar várias visitas técnicas.
-
-19- Cada visita técnica é realizada por um único agrônomo.
-
-20- Um produtor pode receber várias visitas técnicas.
-
-21- Cada visita técnica está associada a um único produtor.
-
-22- Cada visita técnica deve registrar a data, as observações e as recomendações realizadas.
-
-   
-
-
-
-
+- Banco de dados: MariaDB.
+- Linguagem de consulta: SQL.
+- Ferramenta de gerenciamento: MySQL Workbench.
+- Controle de versão e armazenamento do projeto: Git e GitHub.
