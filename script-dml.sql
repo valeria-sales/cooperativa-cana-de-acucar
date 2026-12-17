@@ -2,9 +2,9 @@
 -- =============================================
 -- SISTEMA DE GESTAO DA COOPERATIVA DE CANA
 -- ARQUIVO: script-dml.sql
---DML - INSERCAO, ATUALIZACAO E EXCLUSAO DOS DADOS
+-- DML - INSERCAO, ATUALIZACAO E EXCLUSAO DOS DADOS
 -- =============================================
-
+ 
 USE SistemaCooperativa;
 
 -- =============================================
