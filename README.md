@@ -58,3 +58,9 @@ O projeto contém os seguintes arquivos:
 - Linguagem de consulta: SQL.
 - Ferramenta de gerenciamento: MySQL Workbench.
 - Controle de versão e armazenamento do projeto: Git e GitHub.
+
+## 5. Diagrama Entidade-Relacionamento (DER)
+
+O diagrama abaixo apresenta a estrutura atualizada do banco de dados da Cooperativa de Cana-de-Açúcar, com suas entidades, atributos e relacionamentos.
+
+![Diagrama Entidade-Relacionamento da Cooperativa](DER_Cooperativa_Atualizado.png)
